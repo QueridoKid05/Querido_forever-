@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal multi-page site for 🥰Cute nipher">
+  <title>🥰Cute nipher Space</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #141418;
+      color: #f0f0f5;
+      margin: 0;
+      padding: 0 0 40px;
+    }
+
+    .welcome-banner {
+      text-align: center;
+      margin: 20px 16px 6px;
+      color: #ff4081;
+      font-size: 1.45rem;
+    }
+
+    .holiday-banner {
+      max-width: 780px;
+      margin: 0 auto 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-align: center;
+      background: linear-gradient(135deg, #3b1729, #1d2b3a);
+      border: 1px solid #ff6ea1;
+      color: #ffe6f0;
+      font-size: 0.98rem;
+    }
+
+    .holiday-hidden { display: none; }
+
+    .header-meta {
+      max-width: 780px;
+      margin: 0 auto 14px;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .subtitle {
+      color: #aaa;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .stamp-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .stamp {
+      background-color: #242430;
+      border: 1px solid #44445a;
+      color: #ffd6e6;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px auto 20px;
+      max-width: 820px;
+      padding: 0 16px;
+    }
+
+    nav button {
+      padding: 9px 14px;
+      background-color: #25252e;
+      color: #eee;
+      border: 1px solid #444;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    nav button:hover { background-color: #383846; }
+    nav button.active-tab {
+      background-color: #ff4081;
+      color: #fff;
+      border-color: #ff4081;
+    }
+
+    .nav-hidden { display: none; }
+
+    .page {
+      display: none;
+      padding: 20px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .page.active { display: block; }
+
+    .card {
+      background-color: #1f1f26;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .daily-card {
+      border-left: 4px solid #ff4081;
+      background-color: #231e28;
+    }
+
+    .capsule-card {
+      border-left: 4px solid #7dd3fc;
+      background: linear-gradient(180deg, #1b2430 0%, #1d1d26 100%);
+    }
+
+    .prize-card {
+      border: 1px solid #ff79a8;
+      background: linear-gradient(180deg, #271b27 0%, #1d1d26 100%);
+    }
+
+    .prize-grid, .envelope-grid, .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .prize-box, .envelope-box, .progress-box {
+      background-color: #262633;
+      border: 1px solid #45455a;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .prize-box.claimed, .envelope-box.opened {
+      border-color: #4ade80;
+      background-color: #1b2a24;
+    }
+
+    .progress-num {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: #ff79a8;
+      margin-bottom: 2px;
+    }
+
+    .action-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: #272433;
+      border: 1px dashed #ff79a8;
+    }
+
+    input, textarea, select {
+      background-color: #282832;
+      color: #eee;
+      border: 1px solid #4a4a58;
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin: 6px 6px 6px 0;
+      width: 100%;
+    }
+
+    textarea { min-height: 95px; resize: vertical; }
+
+    button {
+      padding: 9px 16px;
+      background-color: #ff4081;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 4px 6px 4px 0;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background-color: #333340;
+      border: 1px solid #555;
+    }
+
+    .mood-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+    .feedback-item {
+      border-left: 3px solid #ff4081;
+      padding: 10px 12px;
+      background: #25252f;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .reply-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #1b2d24;
+      border-left: 3px solid #4ade80;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .reader-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .story-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reader-actions { margin-top: 12px; }
+    .prize-note { font-size: 0.92rem; }
+    .prize-prompt { color: #d1fae5; }
+    .capsule-tag { font-size: 0.78rem; color: #7dd3fc; text-transform: uppercase; letter-spacing: 0.05em; }
+    .envelope-link { display: inline-block; margin-top: 8px; color: #93c5fd; font-size: 0.88rem; }
+
+    .status-ok { color: #4ade80; }
+    .status-err { color: #f87171; }
+    .status-warn { color: #facc15; }
+    .muted { color: #888; font-size: 0.85rem; }
+    .note-display { font-size: 1.05rem; color: #ffb3cd; margin-top: 10px; font-style: italic; }
+    .daily-q-text { font-size: 1.06rem; color: #fff; margin: 10px 0 14px; line-height: 1.72; }
+    .quiz-meta { color: #aaa; font-size: 0.82rem; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <h1 id="welcomeBanner" class="welcome-banner">Welcome back Dear 🥰Cute nipher...🤗🩷😜</h1>
+  <div id="holidayBanner" class="holiday-banner holiday-hidden"></div>
+  <div class="header-meta">
+    <p class="subtitle" id="userBadge">Not logged in</p>
+    <div id="progressStamps" class="stamp-row nav-hidden"></div>
+  </div>
+
+  <nav id="mainNav" class="nav-hidden">
+    <button type="button" data-page="login">Login</button>
+    <button type="button" data-page="home">Home</button>
+    <button type="button" data-page="questions">Questions</button>
+    <button type="button" data-page="stories">Adult Stories</button>
+    <button type="button" data-page="quizzes">Quizzes</button>
+    <button type="button" data-page="puzzles">Puzzles</button>
+    <button type="button" data-page="feedback">Feedback</button>
+    <button type="button" data-page="admin" id="adminNavBtn" class="nav-hidden">Admin Inbox</button>
+  </nav>
+
+  <section id="login" class="page active">
+    <div class="card">
+      <h2>Login</h2>
+      <p class="muted" id="loginGreetingHint">Enter your personal passcode to continue.</p>
+      <input type="password" id="passwordInput" placeholder="Enter password">
+      <button type="button" id="loginBtn">Login</button>
+      <button type="button" id="logoutBtn" class="secondary">Logout</button>
+      <p id="loginStatus"></p>
+    </div>
+  </section>
+
+  <section id="home" class="page">
+    <div class="card capsule-card">
+      <div class="capsule-tag" id="capsuleType">Login Capsule</div>
+      <p id="capsuleText" class="daily-q-text">Sign in to unwrap today's capsule.</p>
+      <button type="button" class="secondary" id="nextCapsuleBtn">Spin Another Capsule</button>
+    </div>
+
+    <div class="card">
+      <h2>Your Progression 🏆</h2>
+      <p class="muted" id="progressionSummary">Track how far you've come every time you sign in.</p>
+      <div id="progressGrid" class="progress-grid"></div>
+    </div>
+
+    <div id="boxingDayCard" class="card prize-card holiday-hidden">
+      <h2>🎁 Boxing Day Special Prizes for 🥰Cute nipher</h2>
+      <p class="muted">Tap each gift box to unwrap your encouragement, sweet note, and a bonding prompt for us.</p>
+      <div id="prizeGrid" class="prize-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>Sealed "Open When..." Envelopes ✉️</h2>
+      <p class="muted">Unwrap a note or song pick whenever the moment matches.</p>
+      <div id="envelopeGrid" class="envelope-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>Daily Sweet Note 💌</h2>
+      <button type="button" id="sweetNoteBtn">Give me a note</button>
+      <p id="sweetNoteText" class="note-display">Tap the button for a little reminder...</p>
+    </div>
+
+    <div class="card">
+      <h2>How are you feeling right now?</h2>
+      <div class="mood-bar" id="moodBar">
+        <button type="button" class="secondary" data-mood="Happy 😊">Happy 😊</button>
+        <button type="button" class="secondary" data-mood="Playful 😜">Playful 😜</button>
+        <button type="button" class="secondary" data-mood="Tired 😴">Tired 😴</button>
+        <button type="button" class="secondary" data-mood="Missing you 🩷">Missing you 🩷</button>
+        <button type="button" class="secondary" data-mood="Stressed 😮‍💨">Stressed 😮‍💨</button>
+      </div>
+      <p id="moodStatus" class="status-ok"></p>
+      <div id="moodActionBox" class="action-box holiday-hidden"></div>
+    </div>
+  </section>
+
+  <section id="questions" class="page">
+    <div class="card daily-card">
+      <h2>Question of the Day ✨</h2>
+      <p id="dailyQuestionText" class="daily-q-text">Loading today's question...</p>
+      <button type="button" id="randomQuestionBtn">Give me another one</button>
+      <p id="randomQuestionText" class="note-display"></p>
+    </div>
+
+    <div class="card">
+      <h3>Browse All Questions</h3>
+      <input type="search" id="questionSearch" placeholder="Search questions...">
+      <ul id="questionList"></ul>
+    </div>
+  </section>
+
+  <section id="stories" class="page">
+    <div class="card daily-card">
+      <h2>Story of the Day (Tanzania 23:00 EAT) 📖</h2>
+      <p id="dailyStoryTitle" class="daily-q-text"></p>
+      <p id="dailyStoryMeta" class="muted"></p>
+      <p id="storyLockNotice" class="status-warn"></p>
+      <button type="button" id="openDailyStoryBtn">Read Today's Story</button>
+    </div>
+
+    <div class="card">
+      <h2>Story Vault (Locked Until Their Nightly Rotation)</h2>
+      <p class="muted">All non-daily stories stay locked. Tonight's story only opens at 23:00 EAT.</p>
+      <div id="storyCards"></div>
+    </div>
+
+    <div id="storyReader" class="card daily-card holiday-hidden">
+      <div class="reader-header">
+        <h3 id="readerTitle"></h3>
+        <button type="button" class="secondary" id="closeReaderBtn">Close</button>
+      </div>
+      <p id="readerMeta" class="muted"></p>
+      <p id="readerText" class="daily-q-text"></p>
+      <div id="readerChoices"></div>
+      <div class="reader-actions">
+        <button type="button" class="secondary" id="restartStoryBtn">Restart</button>
+        <button type="button" id="toggleReadBtn">Mark as Read</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="quizzes" class="page">
+    <div class="card">
+      <h2>Quick Fun Quiz 🎯</h2>
+      <p id="quizCounter" class="quiz-meta"></p>
+      <p id="quizQuestion" class="daily-q-text">Loading...</p>
+      <div id="quizOptions"></div>
+      <p id="quizResult"></p>
+      <button type="button" id="nextQuizBtn" class="secondary">Next Question</button>
+      <button type="button" id="randomQuizBtn">Surprise Me</button>
+    </div>
+  </section>
+
+  <section id="puzzles" class="page">
+    <div class="card">
+      <h2>Riddle Puzzle 🧩</h2>
+      <p id="riddleCounter" class="quiz-meta"></p>
+      <p id="riddleText" class="daily-q-text"></p>
+      <button type="button" id="revealAnswerBtn">Reveal Answer</button>
+      <button type="button" id="nextRiddleBtn" class="secondary">Next Riddle</button>
+      <p id="riddleAnswer" class="status-ok"></p>
+    </div>
+  </section>
+
+  <section id="feedback" class="page">
+    <div class="card">
+      <h2>Send Feedback</h2>
+      <textarea id="feedbackInput" placeholder="Write your feedback or thoughts..."></textarea>
+      <button type="button" id="feedbackSubmitBtn">Save to Site Inbox</button>
+      <button type="button" id="emailFeedbackBtn" class="secondary">Send as Email</button>
+      <p id="feedbackStatus"></p>
+    </div>
+
+    <div class="card">
+      <h3>Your Past Feedback &amp; Replies</h3>
+      <div id="userFeedbackList"></div>
+    </div>
+  </section>
+
+  <section id="admin" class="page">
+    <div class="card">
+      <h2>Admin Inbox (Only You)</h2>
+      <p><strong>Latest Mood:</strong> <span id="adminMoodDisplay">No mood selected yet</span></p>
+      <p><strong>🥰Cute nipher Progress:</strong> <span id="adminProgressDisplay">-</span></p>
+    </div>
+    <div class="card">
+      <h3>Feedback Messages</h3>
+      <div id="adminFeedbackList"></div>
+    </div>
+  </section>
+
+  <script>
+    const USER_PASSCODE = "1234";
+    const ADMIN_PASSCODE = "admin2026";
+    const YOUR_EMAIL = "your-email@example.com";
+
+    const STORAGE_FEEDBACK = "qv_feedback_v1";
+    const STORAGE_MOOD = "qv_mood_v1";
+    const STORAGE_CLAIMED_PRIZES = "qv_boxing_prizes_v1";
+    const STORAGE_READ_STORIES = "qv_read_stories_v1";
+    const STORAGE_OPENED_ENVELOPES = "qv_opened_envelopes_v1";
+    const STORAGE_PROGRESS = "qv_progress_v1";
+    const STORAGE_LAST_CAPSULE = "qv_last_capsule_idx_v1";
+
+    let currentRole = sessionStorage.getItem("qv_role") || "";
+    let activeCapsuleIndex = -1;
+
+    const mainNav = document.getElementById("mainNav");
+    const navButtons = document.querySelectorAll("nav button[data-page]");
+    const pages = document.querySelectorAll(".page");
+    const adminNavBtn = /** @type {HTMLElement | null} */ (document.getElementById("adminNavBtn"));
+    const welcomeBanner = document.getElementById("welcomeBanner");
+    const userBadge = document.getElementById("userBadge");
+    const progressStamps = document.getElementById("progressStamps");
+    const holidayBanner = document.getElementById("holidayBanner");
+    const boxingDayCard = document.getElementById("boxingDayCard");
+    const prizeGrid = document.getElementById("prizeGrid");
+    const envelopeGrid = document.getElementById("envelopeGrid");
+    const progressGrid = document.getElementById("progressGrid");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function getTanzaniaDateParts() {
+      const formatter = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Africa/Dar_es_Salaam",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      });
+      return formatter.format(new Date());
+    }
+
+    function getTanzaniaDayIndex() {
+      const [y, m, d] = getTanzaniaDateParts().split("-").map(Number);
+      return Math.floor(Date.UTC(y, m - 1, d, 0, 0, 0, 0) / 86400000);
+    }
+
+    function getTanzaniaClockParts() {
+      const formatter = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Africa/Dar_es_Salaam",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      });
+      const [hourStr, minuteStr] = formatter.format(new Date()).split(":");
+      return { hour: Number(hourStr), minute: Number(minuteStr) };
+    }
+
+    function getTimeOfDayGreeting() {
+      const { hour } = getTanzaniaClockParts();
+      if (hour >= 5 && hour < 12) return { period: "Morning", label: "Good morning" };
+      if (hour >= 12 && hour < 17) return { period: "Afternoon", label: "Good afternoon" };
+      if (hour >= 17 && hour < 22) return { period: "Evening", label: "Good evening" };
+      return { period: "Night", label: "Late-night check-in" };
+    }
+
+    function isNightTime() {
+      const { hour } = getTanzaniaClockParts();
+      return hour >= 20 || hour < 5;
+    }
+
+    function isStoryNightUnlocked() {
+      const { hour } = getTanzaniaClockParts();
+      return hour >= 23;
+    }
+
+    function formatUnlockCountdown() {
+      const { hour, minute } = getTanzaniaClockParts();
+      if (hour >= 23) return "Unlocked now (23:00+ EAT)";
+      const diff = 23 * 60 - (hour * 60 + minute);
+      const h = Math.floor(diff / 60);
+      const m = diff % 60;
+      return `Locked until 23:00 EAT (opens in ${h}h ${m}m)`;
+    }
+
+    function getProgress() {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_PROGRESS) || "null");
+      return Object.assign(
+        {
+          visits: 0,
+          streak: 0,
+          lastVisitDate: "",
+          quizzesAnswered: 0,
+          quizMatches: 0,
+          riddlesRevealed: 0,
+          endingsDiscovered: []
+        },
+        raw || {}
+      );
+    }
+
+    function saveProgress(next) {
+      localStorage.setItem(STORAGE_PROGRESS, JSON.stringify(next));
+    }
+
+    function recordLoginVisit(role) {
+      if (role !== "user") return;
+      const p = getProgress();
+      const today = getTanzaniaDateParts();
+      const todayIdx = getTanzaniaDayIndex();
+      p.visits += 1;
+      if (p.lastVisitDate !== today) {
+        if (p.lastVisitDate) {
+          const [py, pm, pd] = p.lastVisitDate.split("-").map(Number);
+          const prevIdx = Math.floor(Date.UTC(py, pm - 1, pd, 0, 0, 0, 0) / 86400000);
+          p.streak = todayIdx - prevIdx === 1 ? p.streak + 1 : 1;
+        } else {
+          p.streak = 1;
+        }
+        p.lastVisitDate = today;
+      }
+      saveProgress(p);
+    }
+
+    function recordEndingDiscovered(storyId, endingText) {
+      const match = endingText.match(/\[Ending:\s*([^\]]+)\]/);
+      if (!match) return;
+      const key = `${storyId}:${match[1].trim()}`;
+      const p = getProgress();
+      if (!p.endingsDiscovered.includes(key)) {
+        p.endingsDiscovered.push(key);
+        saveProgress(p);
+        renderProgression();
+      }
+    }
+
+    const loginCapsules = [
+      { type: "Inside Joke", text: "Official ruling: if you're 'just checking in for a second,' it's legally a 45-minute conversation." },
+      { type: "Song Pick", text: "Queue for tonight: a slow R&B / acoustic track with the volume just low enough to hear rain." },
+      { type: "Photo Caption", text: "'Pretending I wasn't smiling at my screen' — frame one, no retakes." },
+      { type: "Inside Joke", text: "Reminder that 'I'm fine' still triggers an automatic secondary check-in." },
+      { type: "Song Pick", text: "Late-drive pick: something warm with bass that makes streetlights look like film grain." },
+      { type: "Photo Caption", text: "Golden hour called; it asked if you're actually taking a break today." }
+    ];
+
+    function spinLoginCapsule(forceNew = true) {
+      const lastIdx = Number(localStorage.getItem(STORAGE_LAST_CAPSULE) ?? -1);
+      let idx = activeCapsuleIndex;
+      if (forceNew || idx < 0) {
+        const candidates = loginCapsules.map((_, i) => i).filter((i) => i !== lastIdx);
+        idx = candidates[Math.floor(Math.random() * candidates.length)];
+        localStorage.setItem(STORAGE_LAST_CAPSULE, String(idx));
+      }
+      activeCapsuleIndex = idx;
+      const item = loginCapsules[idx];
+      const tag = document.getElementById("capsuleType");
+      const text = document.getElementById("capsuleText");
+      if (tag) tag.textContent = `Login Capsule • ${item.type}`;
+      if (text) text.textContent = item.text;
+    }
+
+    document.getElementById("nextCapsuleBtn")?.addEventListener("click", () => spinLoginCapsule(true));
+
+    const envelopesData = [
+      {
+        id: "tired",
+        title: "Open when tired 😴",
+        note: "You don't have to solve tomorrow tonight. Drink some water, drop your shoulders, and rest.",
+        linkLabel: "Calm sleep-rain audio",
+        linkUrl: "https://www.youtube.com/results?search_query=rain+sounds+for+sleeping"
+      },
+      {
+        id: "overthinking",
+        title: "Open when overthinking 🌀",
+        note: "Name three things you can see right now. Most worries in your head aren't emergencies.",
+        linkLabel: "5-minute grounding track",
+        linkUrl: "https://www.youtube.com/results?search_query=guided+breathing+calm+down"
+      },
+      {
+        id: "laugh",
+        title: "Open when you need a laugh 😄",
+        note: "Plot twist: you're still the main character, even when your hair refuses to cooperate.",
+        linkLabel: "Feel-good playlist search",
+        linkUrl: "https://www.youtube.com/results?search_query=feel+good+throwback+playlist"
+      },
+      {
+        id: "missing",
+        title: "Open when missing you 🩷",
+        note: "Distance edits the timing, not the warmth. Save a thought and drop it in Feedback for me.",
+        linkLabel: "Late-night acoustic search",
+        linkUrl: "https://www.youtube.com/results?search_query=late+night+acoustic+chill"
+      }
+    ];
+
+    function getOpenedEnvelopes() {
+      return /** @type {string[]} */ (JSON.parse(localStorage.getItem(STORAGE_OPENED_ENVELOPES) || "[]"));
+    }
+
+    function renderEnvelopes() {
+      if (!envelopeGrid) return;
+      const opened = getOpenedEnvelopes();
+      envelopeGrid.innerHTML = envelopesData.map((env) => {
+        const isOpen = opened.includes(env.id);
+        return `
+          <div class="envelope-box ${isOpen ? "opened" : ""}">
+            <strong>${env.title}</strong>
+            ${isOpen
+              ? `<p class="note-display prize-note">"${env.note}"</p>
+                 <a class="envelope-link" href="${env.linkUrl}" target="_blank" rel="noopener noreferrer">${env.linkLabel} ↗</a>`
+              : `<p class="muted">Sealed envelope.</p>
+                 <button type="button" data-env-id="${env.id}">Open Envelope</button>`
+            }
+          </div>
+        `;
+      }).join("");
+
+      envelopeGrid.querySelectorAll("button[data-env-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = /** @type {HTMLElement} */ (btn).dataset.envId || "";
+          const openedNow = getOpenedEnvelopes();
+          if (id && !openedNow.includes(id)) {
+            openedNow.push(id);
+            localStorage.setItem(STORAGE_OPENED_ENVELOPES, JSON.stringify(openedNow));
+          }
+          renderEnvelopes();
+          renderProgression();
+        });
+      });
+    }
+
+    const MOOD_KEY_MAP = {
+      "Happy 😊": "happy",
+      "Playful 😜": "playful",
+      "Tired 😴": "tired",
+      "Missing you 🩷": "missing",
+      "Stressed 😮‍💨": "stressed"
+    };
+
+    const moodPairings = {
+      happy: {
+        tip: "Ride that wave—pick a bonus question or save a quick memory.",
+        ctaLabel: "Open Questions",
+        targetPage: "questions",
+        prefill: ""
+      },
+      playful: {
+        tip: "Challenge yourself with a riddle or spin another capsule.",
+        ctaLabel: "Try a Riddle",
+        targetPage: "puzzles",
+        prefill: ""
+      },
+      tired: {
+        tip: "Keep it light tonight. Unwrap 'Open when tired' above or send a 1-line check-in.",
+        ctaLabel: "Draft 'Tired' Note",
+        targetPage: "feedback",
+        prefill: "Quick check-in: I'm feeling pretty tired today."
+      },
+      missing: {
+        tip: "Leave a short note in Feedback so I see it when I check in.",
+        ctaLabel: "Write a Note",
+        targetPage: "feedback",
+        prefill: "Missing you a bit today—sending this over."
+      },
+      stressed: {
+        tip: "Unclench your jaw and take one slow breath. No heavy tasks required right now.",
+        ctaLabel: "Vent in Feedback",
+        targetPage: "feedback",
+        prefill: "Feeling a bit stressed today: "
+      }
+    };
+
+    function renderMoodAction(mood) {
+      const box = document.getElementById("moodActionBox");
+      if (!box) return;
+      const key = MOOD_KEY_MAP[mood];
+      const pair = key ? moodPairings[key] : null;
+      if (!pair) {
+        box.className = "action-box holiday-hidden";
+        return;
+      }
+      box.className = "action-box";
+      box.innerHTML = `
+        <div><strong>Next step for ${escapeHtml(mood)}:</strong> ${escapeHtml(pair.tip)}</div>
+        <button type="button" class="secondary" id="moodActionBtn">${escapeHtml(pair.ctaLabel)}</button>
+      `;
+      document.getElementById("moodActionBtn")?.addEventListener("click", () => {
+        if (pair.prefill) {
+          const fb = /** @type {HTMLTextAreaElement | null} */ (document.getElementById("feedbackInput"));
+          if (fb && !fb.value.trim()) fb.value = pair.prefill;
+        }
+        showPage(pair.targetPage);
+      });
+    }
+
+    const boxingPrizes = [
+      {
+        id: "crown",
+        title: "Prize 1: Spotlight Pass ✨",
+        sweetNote: "You bring warmth and character everywhere you go—don't shrink yourself for anyone.",
+        bondPrompt: "Bonding prompt: Tell me one moment this year when you felt genuinely proud of yourself."
+      },
+      {
+        id: "calm",
+        title: "Prize 2: Peace & Reset Voucher 🌿",
+        sweetNote: "Even when life gets loud or tiring, you deserve gentleness, rest, and people who listen.",
+        bondPrompt: "Bonding prompt: If we had a slow afternoon together next week, what would we do first?"
+      },
+      {
+        id: "spark",
+        title: "Prize 3: Future Chapter Ticket 🩷",
+        sweetNote: "Your story still has its best chapters ahead—and I'm always glad to be in your corner.",
+        bondPrompt: "Bonding prompt: Drop a song or one wish for the new year inside our Feedback tab."
+      }
+    ];
+
+    function renderHolidayState() {
+      const tzDate = getTanzaniaDateParts().slice(5);
+      const mode = tzDate === "12-25" ? "xmas" : tzDate === "12-26" ? "boxing" : "none";
+
+      if (!holidayBanner || !boxingDayCard) return;
+
+      if (mode === "xmas") {
+        holidayBanner.className = "holiday-banner";
+        holidayBanner.textContent = "🎄 Merry Christmas, Dear 🥰Cute nipher! May your day in Tanzania time be full of warmth, laughter, and peace. 🩷✨";
+        boxingDayCard.className = "card prize-card holiday-hidden";
+      } else if (mode === "boxing") {
+        holidayBanner.className = "holiday-banner";
+        holidayBanner.textContent = "🎁 Happy Boxing Day, 🥰Cute nipher! Your special prizes are unlocked on Home—you truly mean a lot. 🤗🩷";
+        boxingDayCard.className = "card prize-card";
+        renderBoxingPrizes();
+      } else {
+        holidayBanner.className = "holiday-banner holiday-hidden";
+        boxingDayCard.className = "card prize-card holiday-hidden";
+      }
+    }
+
+    function renderBoxingPrizes() {
+      if (!prizeGrid) return;
+      const claimed = /** @type {string[]} */ (JSON.parse(localStorage.getItem(STORAGE_CLAIMED_PRIZES) || "[]"));
+
+      prizeGrid.innerHTML = boxingPrizes.map((prize) => {
+        const isClaimed = claimed.includes(prize.id);
+        return `
+          <div class="prize-box ${isClaimed ? "claimed" : ""}">
+            <strong>${prize.title}</strong>
+            ${isClaimed
+              ? `<p class="note-display prize-note">"${prize.sweetNote}"</p>
+                 <p class="muted prize-prompt">${prize.bondPrompt}</p>`
+              : `<p class="muted">Sealed Boxing Day gift for you.</p>
+                 <button type="button" data-prize-id="${prize.id}">Unwrap Prize</button>`
+            }
+          </div>
+        `;
+      }).join("");
+
+      prizeGrid.querySelectorAll("button[data-prize-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const prizeId = /** @type {HTMLElement} */ (btn).dataset.prizeId || "";
+          const current = /** @type {string[]} */ (JSON.parse(localStorage.getItem(STORAGE_CLAIMED_PRIZES) || "[]"));
+          if (prizeId && !current.includes(prizeId)) {
+            current.push(prizeId);
+            localStorage.setItem(STORAGE_CLAIMED_PRIZES, JSON.stringify(current));
+          }
+          renderBoxingPrizes();
+        });
+      });
+    }
+
+    function renderProgression() {
+      const p = getProgress();
+      const readStories = getReadStories().length;
+      const openedEnvs = getOpenedEnvelopes().length;
+      const endingsCount = p.endingsDiscovered.length;
+
+      if (progressStamps) {
+        progressStamps.innerHTML = `
+          <span class="stamp">🔥 ${p.streak}d streak</span>
+          <span class="stamp">📖 ${readStories} stories</span>
+          <span class="stamp">✨ ${endingsCount} endings</span>
+          <span class="stamp">🧩 ${p.riddlesRevealed} riddles</span>
+          <span class="stamp">✉️ ${openedEnvs}/${envelopesData.length} envelopes</span>
+        `;
+      }
+
+      if (progressGrid) {
+        progressGrid.innerHTML = `
+          <div class="progress-box"><div class="progress-num">${p.visits}</div><div class="muted">Total Logins</div></div>
+          <div class="progress-box"><div class="progress-num">${p.streak}d</div><div class="muted">EAT Visit Streak</div></div>
+          <div class="progress-box"><div class="progress-num">${readStories} / ${storiesData.length}</div><div class="muted">Stories Read</div></div>
+          <div class="progress-box"><div class="progress-num">${endingsCount}</div><div class="muted">Endings Discovered</div></div>
+          <div class="progress-box"><div class="progress-num">${p.quizzesAnswered}</div><div class="muted">Quizzes Played</div></div>
+          <div class="progress-box"><div class="progress-num">${p.riddlesRevealed}</div><div class="muted">Riddles Solved</div></div>
+        `;
+      }
+
+      const adminProg = document.getElementById("adminProgressDisplay");
+      if (adminProg) {
+        adminProg.textContent = `${p.visits} logins, ${p.streak}d streak, ${readStories} stories read, ${endingsCount} endings, ${p.quizzesAnswered} quizzes, ${p.riddlesRevealed} riddles, ${openedEnvs}/${envelopesData.length} envelopes`;
+      }
+    }
+
+    function updateRoleUI() {
+      const isLoggedIn = currentRole === "admin" || currentRole === "user";
+      const greeting = getTimeOfDayGreeting();
+
+      if (mainNav) mainNav.className = isLoggedIn ? "" : "nav-hidden";
+      if (progressStamps) progressStamps.className = isLoggedIn ? "stamp-row" : "stamp-row nav-hidden";
+
+      if (currentRole === "admin") {
+        if (welcomeBanner) welcomeBanner.textContent = `${greeting.label}, Admin... ✨`;
+        if (userBadge) userBadge.textContent = `Logged in as: Admin (${greeting.period} EAT)`;
+        if (adminNavBtn) adminNavBtn.className = "";
+      } else if (currentRole === "user") {
+        if (welcomeBanner) welcomeBanner.textContent = `${greeting.label}, Dear 🥰Cute nipher...🤗🩷😜`;
+        if (userBadge) userBadge.textContent = `Logged in as: 🥰Cute nipher (${greeting.period} EAT)`;
+        if (adminNavBtn) adminNavBtn.className = "nav-hidden";
+      } else {
+        if (welcomeBanner) welcomeBanner.textContent = "Welcome back Dear 🥰Cute nipher...🤗🩷😜";
+        if (userBadge) userBadge.textContent = `Not logged in • ${greeting.period} EAT`;
+        if (adminNavBtn) adminNavBtn.className = "nav-hidden";
+      }
+
+      const hint = document.getElementById("loginGreetingHint");
+      if (hint) hint.textContent = `${greeting.label}! Enter your personal passcode to continue.`;
+
+      renderHolidayState();
+      renderEnvelopes();
+      renderProgression();
+      renderFeedbackLists();
+      renderMood();
+      syncStoryNightLockUI();
+    }
+
+    /** @param {string | undefined} pageId */
+    function showPage(pageId) {
+      if (!pageId) return;
+      if (!currentRole && pageId !== "login") {
+        pageId = "login";
+      }
+      if (pageId === "admin" && currentRole !== "admin") {
+        alert("Admin login required.");
+        return;
+      }
+      pages.forEach((p) => p.classList.toggle("active", p.id === pageId));
+      navButtons.forEach((btn) => btn.classList.toggle("active-tab", btn.dataset.page === pageId));
+    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => showPage(btn.dataset.page));
+    });
+
+    const passwordInput = /** @type {HTMLInputElement | null} */ (document.getElementById("passwordInput"));
+    const loginBtn = document.getElementById("loginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const loginStatus = document.getElementById("loginStatus");
+
+    function handleLogin() {
+      if (!passwordInput || !loginStatus) return;
+      const code = passwordInput.value.trim();
+      const greeting = getTimeOfDayGreeting();
+
+      if (code === ADMIN_PASSCODE) {
+        currentRole = "admin";
+        sessionStorage.setItem("qv_role", "admin");
+        passwordInput.value = "";
+        loginStatus.className = "status-ok";
+        loginStatus.textContent = `${greeting.label}, Admin! Inbox unlocked.`;
+        spinLoginCapsule(true);
+        updateRoleUI();
+        showPage("admin");
+      } else if (code === USER_PASSCODE) {
+        currentRole = "user";
+        sessionStorage.setItem("qv_role", "user");
+        passwordInput.value = "";
+        recordLoginVisit("user");
+        loginStatus.className = "status-ok";
+        loginStatus.textContent = `${greeting.label}, 🥰Cute nipher!`;
+        spinLoginCapsule(true);
+        updateRoleUI();
+        showPage("home");
+      } else {
+        loginStatus.className = "status-err";
+        loginStatus.textContent = "Wrong passcode. Try again.";
+      }
+    }
+
+    loginBtn?.addEventListener("click", handleLogin);
+    passwordInput?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleLogin();
+    });
+
+    if (logoutBtn && loginStatus) {
+      logoutBtn.addEventListener("click", () => {
+        const farewell = isNightTime()
+          ? "Goodnight ✨💫, sleep tight and have sweet dreamz🙃 — thank you 🥰Cute nipher for your time."
+          : "Thank you 🥰Cute nipher😘 for your time. Enjoy the rest of your day ✨dear🌹";
+        const ok = confirm(farewell);
+        if (ok) {
+          currentRole = "";
+          sessionStorage.removeItem("qv_role");
+          loginStatus.className = "status-ok";
+          loginStatus.textContent = isNightTime()
+            ? "Goodnight ✨💫, sleep tight and have sweet dreamz🙃"
+            : "Logged out. See you next time!";
+          updateRoleUI();
+          showPage("login");
+        }
+      });
+    }
+
+    const sweetNotes = [
+      "You have a way of making ordinary moments feel calm and bright.",
+      "Just checking in—hope you smiled at least once today.",
+      "You're stronger and more impressive than you give yourself credit for.",
+      "Even on quiet nights, you're genuinely worth talking to.",
+      "Your laugh is one of those rare things that improves a whole room.",
+      "Take things slow today—you deserve peace as much as progress."
+    ];
+    const sweetNoteBtn = document.getElementById("sweetNoteBtn");
+    const sweetNoteText = document.getElementById("sweetNoteText");
+    if (sweetNoteBtn && sweetNoteText) {
+      sweetNoteBtn.addEventListener("click", () => {
+        sweetNoteText.textContent = sweetNotes[Math.floor(Math.random() * sweetNotes.length)];
+      });
+    }
+
+    function renderMood() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_MOOD) || "null");
+      const adminDisplay = document.getElementById("adminMoodDisplay");
+      if (saved && adminDisplay) {
+        adminDisplay.textContent = `${saved.mood} (${saved.time})`;
+      }
+      if (saved?.mood) {
+        renderMoodAction(saved.mood);
+      }
+    }
+
+    const moodStatus = document.getElementById("moodStatus");
+    document.querySelectorAll("#moodBar button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mood = /** @type {HTMLElement} */ (btn).dataset.mood || "";
+        localStorage.setItem(STORAGE_MOOD, JSON.stringify({ mood, time: new Date().toLocaleString() }));
+        if (moodStatus) moodStatus.textContent = `Mood saved: ${mood}`;
+        renderMood();
+      });
+    });
+
+    const allQuestions = [
+      "What is your favorite late-night memory?",
+      "If you could travel anywhere tomorrow, where would you go?",
+      "What song always puts you in a good mood?",
+      "What's a tiny thing someone does that instantly makes you feel appreciated?",
+      "If your mood today were a type of weather, what would it be?",
+      "What's one movie or series you never get tired of rewatching?",
+      "Would you rather stay up talking till 3 AM or wake up early for a sunrise walk?",
+      "What's the best compliment you've ever received?",
+      "If you could master any skill overnight, what would you pick?",
+      "What's your go-to comfort food when you're having a rough day?",
+      "What's a goal you're quietly proud of working toward?",
+      "What's a random memory that still makes you smile out of nowhere?",
+      "If you had a free weekend with zero responsibilities, how would you spend it?",
+      "Are you more of a spontaneous adventurer or a careful planner?",
+      "What's one thing you wish people understood better about you?",
+      "What smell or sound immediately feels like home to you?",
+      "If you could relive one day from the past year, which one would it be?",
+      "What's a playful habit or quirk you secretly love about yourself?",
+      "Do you prefer deep one-on-one talks or chaotic group hangouts?",
+      "What's the most thoughtful gift anyone has ever given you?",
+      "If we grabbed coffee/tea tonight, what would you order?",
+      "What's a dream destination that's still on your bucket list?",
+      "What makes you feel most calm when your mind is racing?",
+      "What's one lesson this year taught you?",
+      "What's something simple you're looking forward to this week?"
+    ];
+
+    const todayIndex = getTanzaniaDayIndex() % allQuestions.length;
+    const dailyQEl = document.getElementById("dailyQuestionText");
+    if (dailyQEl) dailyQEl.textContent = allQuestions[todayIndex];
+
+    const randomQBtn = document.getElementById("randomQuestionBtn");
+    const randomQText = document.getElementById("randomQuestionText");
+    if (randomQBtn && randomQText) {
+      randomQBtn.addEventListener("click", () => {
+        const pick = allQuestions[Math.floor(Math.random() * allQuestions.length)];
+        randomQText.textContent = `Bonus: "${pick}"`;
+      });
+    }
+
+    /** @param {string} inputId @param {string} listId @param {string[]} items */
+    function setupSearch(inputId, listId, items) {
+      const input = /** @type {HTMLInputElement | null} */ (document.getElementById(inputId));
+      const list = document.getElementById(listId);
+      if (!list) return;
+      const render = (text = "") => {
+        const q = text.trim().toLowerCase();
+        const matches = items.filter((item) => item.toLowerCase().includes(q));
+        list.innerHTML = matches.length
+          ? matches.map((i) => `<li>${i}</li>`).join("")
+          : "<li>No matching items found.</li>";
+      };
+      render();
+      if (input) input.addEventListener("input", () => render(input.value));
+    }
+
+    setupSearch("questionSearch", "questionList", allQuestions);
+
+    const storiesData = [
+      {
+        id: "before-we-were-strangers",
+        title: "Before we were strangers",
+        vibe: "Bittersweet chemistry • 6 min",
+        startScene: "intro",
+        scenes: {
+          intro: {
+            text: "You recognize the cadence of their laugh before you even look up from your glass. For months you shared inside jokes, borrowed hoodies, and 1:00 AM voice notes that never felt like a performance—until schedules shifted, pride got in the way, and everyone started pretending they barely knew each other. Tonight, the rain pushes both of you into the same quiet corner booth.",
+            choices: [
+              { label: "Acknowledge the history with a small smile", next: "honest_table" },
+              { label: "Keep it light like nothing ever changed", next: "playful_armor" }
+            ]
+          },
+          honest_table: {
+            text: "They set their mug down slowly, holding your gaze without looking away. 'I almost walked past,' they admit, voice barely above the low hum of the room. 'It's strange seeing you across a table instead of on my lock screen.' Neither of you reaches for a phone to fill the silence.",
+            choices: [
+              { label: "Ask what they actually miss about back then", next: "ending_ember" },
+              { label: "Suggest stepping outside under the awning", next: "ending_crosswalk" }
+            ]
+          },
+          playful_armor: {
+            text: "'Look at you,' you tease, 'still ordering like you have a flight at dawn.' A crooked grin breaks their guard—the exact grin that used to ruin your focus in every conversation. 'Careful,' they murmur. 'You're one sentence away from me sitting on your side.'",
+            choices: [
+              { label: "Slide over and leave the dare open", next: "ending_crosswalk" },
+              { label: "Hold the banter and ask the real question", next: "ending_ember" }
+            ]
+          },
+          ending_ember: {
+            text: "You talk until the staff starts stacking chairs—not about old excuses, just the honest parts nobody asks about. When you finally stand, their fingers brush your sleeve. 'Same time next week?' they ask. Strangers suddenly feels like a temporary word. — [Ending: Unfinished Chapter]",
+            choices: []
+          },
+          ending_crosswalk: {
+            text: "Cool night air clears the noise of the street, and neither of you rushes toward the corner. Under a flickering lamp, they pause and look up. 'I didn't forget how to talk to you,' they whisper. 'I just didn't trust myself to stop.' — [Ending: Second Signal]",
+            choices: []
+          }
+        }
+      },
+      {
+        id: "late-night-signal",
+        title: "Late Night Signal",
+        vibe: "Tension & chemistry • 5 min",
+        startScene: "intro",
+        scenes: {
+          intro: {
+            text: "Rain streaks the glass while your phone buzzes once on the nightstand: a pinned location three blocks away and two words—'Still awake?' The apartment feels too quiet, and the clock hasn't even hit midnight.",
+            choices: [
+              { label: "Reply: 'Come up. The kettle's already warm.'", next: "doorway" },
+              { label: "Tease: 'Depends—are you bringing snacks?'", next: "stairwell" }
+            ]
+          },
+          doorway: {
+            text: "Minutes later, footsteps stop outside your door. When you unlock it, they're shaking rain from dark sleeves, holding a paper bag that smells like cardamom and roasted tea. 'You actually left the light on,' they say softly.",
+            choices: [
+              { label: "Invite them in and close out the storm", next: "ending_slow_burn" },
+              { label: "Lean against the frame and tease them first", next: "ending_tease" }
+            ]
+          },
+          stairwell: {
+            text: "A photo lands in the thread seconds later: two warm pastries balanced on a car hood under buzzing lights. 'Tax paid,' the caption reads. 'Opening up or leaving me in the mist?'",
+            choices: [
+              { label: "Open up and steal the first bite", next: "ending_tease" },
+              { label: "Pour the tea and trade quiet stories", next: "ending_slow_burn" }
+            ]
+          },
+          ending_slow_burn: {
+            text: "Hours slip past in low voices and shared blankets. Nobody checks the time once—when a night feels this easy, rushing it feels like a mistake. — [Ending: Slow Burn]",
+            choices: []
+          },
+          ending_tease: {
+            text: "Laughter breaks the tension before the door even latches. By the time the tea cools, jokes have turned into lingering glances and a promise to meet again soon. — [Ending: Midnight Tease]",
+            choices: []
+          }
+        }
+      },
+      {
+        id: "neon-rain",
+        title: "Neon Rain",
+        vibe: "City lights • 5 min",
+        startScene: "intro",
+        scenes: {
+          intro: {
+            text: "The last train pulls away with a metallic sigh, leaving the platform slick and silver. One black umbrella opens between you—barely wide enough for two shoulders if you walk close.",
+            choices: [
+              { label: "Take the long river path home", next: "river_bend" },
+              { label: "Duck into the 24-hour diner booth", next: "diner_booth" }
+            ]
+          },
+          river_bend: {
+            text: "Reflections of magenta and amber signs stretch across the water. Every block gets quieter, and neither of you reaches for headphones.",
+            choices: [
+              { label: "Share one earbud and keep walking", next: "ending_unhurried" },
+              { label: "Stop at the overlook and watch the skyline", next: "ending_shelter" }
+            ]
+          },
+          diner_booth: {
+            text: "Steam fogs the glass as two mugs slide across vinyl. The jukebox hums an old track you both know by heart.",
+            choices: [
+              { label: "Trade playlist confessions over coffee", next: "ending_shelter" },
+              { label: "Write a note on a napkin and slide it over", next: "ending_unhurried" }
+            ]
+          },
+          ending_unhurried: {
+            text: "By the time you reach the gate, the rain has slowed to a hush—and the walk feels like the best detour of the season. — [Ending: Unhurried]",
+            choices: []
+          },
+          ending_shelter: {
+            text: "Outside, the city keeps rushing; inside that corner booth, time politely steps aside. — [Ending: Warm Shelter]",
+            choices: []
+          }
+        }
+      },
+      {
+        id: "rooftop-rain",
+        title: "Rooftop Rain",
+        vibe: "Close quarters • 5 min",
+        startScene: "intro",
+        scenes: {
+          intro: {
+            text: "String lights sway over the terrace as distant thunder rolls low. Below, music pulses through the floorboards; up here, there's one heavy throw blanket and an unanswered dare.",
+            choices: [
+              { label: "Take the dare without flinching", next: "close_call" },
+              { label: "Flip the dare right back", next: "counter_move" }
+            ]
+          },
+          close_call: {
+            text: "You step inside their space, close enough to hear their breathing steady out. 'Didn't think you'd actually do it,' they admit.",
+            choices: [
+              { label: "Hold eye contact and wait them out", next: "ending_bold" },
+              { label: "Whisper the next rule and pull back an inch", next: "ending_banter" }
+            ]
+          },
+          counter_move: {
+            text: "They pause mid-smirk, caught off guard as you tug the edge of the blanket closer. 'Fair,' they say. 'Your turn to set the stakes.'",
+            choices: [
+              { label: "Call for one honest confession", next: "ending_banter" },
+              { label: "Lean in and let silence answer", next: "ending_bold" }
+            ]
+          },
+          ending_bold: {
+            text: "The thunder fades behind a single pulse of certainty—some nights don't need a punchline to land. — [Ending: Bold Move]",
+            choices: []
+          },
+          ending_banter: {
+            text: "Sharp, playful, and impossible to predict—the kind of chemistry that stays replaying long after morning. — [Ending: Power Play]",
+            choices: []
+          }
+        }
+      },
+      {
+        id: "last-bus-arusha-road",
+        title: "Last Bus to Arusha Road",
+        vibe: "Window seat romance • 5 min",
+        startScene: "intro",
+        scenes: {
+          intro: {
+            text: "The evening breeze turns crisp as the final bus hums past glowing stalls. The seat next to yours stays empty until the last stop, when someone drops into it with a tired sigh and a familiar scent of citrus.",
+            choices: [
+              { label: "Offer half of your playlist", next: "headphones" },
+              { label: "Ask where they're heading this late", next: "conversation" }
+            ]
+          },
+          headphones: {
+            text: "A slow acoustic track bridges the rattle of the engine. Their shoulder brushes yours on every curve, and neither of you shifts away.",
+            choices: [
+              { label: "Stay quiet and enjoy the ride", next: "ending_quiet_spark" },
+              { label: "Send a text right beside them", next: "ending_text_game" }
+            ]
+          },
+          conversation: {
+            text: "'Chasing a deadline that didn't care about the clock,' they laugh. 'You?'",
+            choices: [
+              { label: "Admit you just wanted a clear head", next: "ending_quiet_spark" },
+              { label: "Challenge them to walk one extra block", next: "ending_text_game" }
+            ]
+          },
+          ending_quiet_spark: {
+            text: "When the bus stops, you walk together until the streetlights feel warmer than the house lights. — [Ending: Familiar Orbit]",
+            choices: []
+          },
+          ending_text_game: {
+            text: "Your phone lights up with a grin emoji before you even reach the curb—some detours are worth missing sleep for. — [Ending: Off the Route]",
+            choices: []
+          }
+        }
+      },
+      {
+        id: "voicemail-214",
+        title: "Voicemail at 2:14 AM",
+        vibe: "Late-night confession • 4 min",
+        startScene: "intro",
+        scenes: {
+          intro: {
+            text: "A 42-second audio note sits unplayed at the bottom of your messages. No text beside it—just the waveform glowing softly in the dark room.",
+            choices: [
+              { label: "Listen with earbuds right now", next: "playback" },
+              { label: "Call them back immediately", next: "live_ring" }
+            ]
+          },
+          playback: {
+            text: "Their voice sounds unguarded, almost sleepy: 'I kept drafting three different replies and deleting all of them. Truth is, you're the first person I think of when the day finally quiets down.'",
+            choices: [
+              { label: "Send a voice note back", next: "ending_echo" },
+              { label: "Keep it short and invite them tomorrow", next: "ending_dawn" }
+            ]
+          },
+          live_ring: {
+            text: "It rings twice before picking up. 'You're still awake?' they whisper, sounding relieved more than surprised.",
+            choices: [
+              { label: "Ask what they were about to say", next: "ending_echo" },
+              { label: "Tell them to get some rest first", next: "ending_dawn" }
+            ]
+          },
+          ending_echo: {
+            text: "The call stretches until birds start answering the streetlights—honesty has a way of making distance disappear. — [Ending: Unfiltered]",
+            choices: []
+          },
+          ending_dawn: {
+            text: "A calm goodnight lands with a morning plan attached, turning a restless night into anticipation. — [Ending: Morning Promise]",
+            choices: []
+          }
+        }
+      },
+      {
+        id: "glasshouse-after-hours",
+        title: "Glasshouse After Hours",
+        vibe: "Warm & moody • 5 min",
+        startScene: "intro",
+        scenes: {
+          intro: {
+            text: "The conservatory is locked for the night except for one side gate left unlatched. Warm air smells like damp soil and jasmine while rain drums on the glass roof.",
+            choices: [
+              { label: "Step inside and follow the lantern", next: "lantern_path" },
+              { label: "Wait by the arch and watch them arrive", next: "archway" }
+            ]
+          },
+          lantern_path: {
+            text: "They're already there, brushing mist off a wooden bench. 'I figured you'd take the quiet entrance,' they say.",
+            choices: [
+              { label: "Sit close and trade secrets", next: "ending_greenhouse" },
+              { label: "Tease them about planning ahead", next: "ending_spark_room" }
+            ]
+          },
+          archway: {
+            text: "They appear out of the ferns with two thermos cups. 'No rushing tonight,' they promise.",
+            choices: [
+              { label: "Share the bench in silence", next: "ending_greenhouse" },
+              { label: "Ask for a song recommendation", next: "ending_spark_room" }
+            ]
+          },
+          ending_greenhouse: {
+            text: "Under glass and rain, every word carries extra weight—and neither of you wants the night to end. — [Ending: Stillness]",
+            choices: []
+          },
+          ending_spark_room: {
+            text: "Laughter echoes softly off the leaves, leaving a memory you'll both bring up for months. — [Ending: Hidden Bloom]",
+            choices: []
+          }
+        }
+      },
+      {
+        id: "borrowed-hoodie",
+        title: "Borrowed Hoodie",
+        vibe: "Cozy tension • 4 min",
+        startScene: "intro",
+        scenes: {
+          intro: {
+            text: "You pull on the oversized fleece left behind after last week's hangout. It still carries their cologne and a folded receipt tucked deep inside the pocket.",
+            choices: [
+              { label: "Text a photo wearing it", next: "photo_reply" },
+              { label: "Save the teasing for when you see them", next: "in_person" }
+            ]
+          },
+          photo_reply: {
+            text: "Three dots appear instantly: 'Wait—that actually looks better on you. Don't return it yet.'",
+            choices: [
+              { label: "Claim it permanently", next: "ending_keeper" },
+              { label: "Trade it for dinner", next: "ending_trade" }
+            ]
+          },
+          in_person: {
+            text: "When they spot the sleeves past your wrists, their smile gives everything away.",
+            choices: [
+              { label: "Refuse to give it back", next: "ending_keeper" },
+              { label: "Negotiate a fair swap", next: "ending_trade" }
+            ]
+          },
+          ending_keeper: {
+            text: "Some things are kept as excuses to keep talking—and both of you know it. — [Ending: Official Claim]",
+            choices: []
+          },
+          ending_trade: {
+            text: "A date gets locked on the calendar before the hoodie ever makes it home. — [Ending: Fair Exchange]",
+            choices: []
+          }
+        }
+      },
+      {
+        id: "hotel-lobby-detour",
+        title: "Hotel Lobby Detour",
+        vibe: "Slow suspense • 5 min",
+        startScene: "intro",
+        scenes: {
+          intro: {
+            text: "A power flicker dims the lounge lamps while everyone waits out a downpour. Across the velvet sofa, someone catches your eye and tilts their glass in silent greeting.",
+            choices: [
+              { label: "Walk over and join the table", next: "velvet_table" },
+              { label: "Hold the glance from across the room", next: "elevator_hall" }
+            ]
+          },
+          velvet_table: {
+            text: "'Good timing,' they say. 'I was running out of reasons to stay awake.'",
+            choices: [
+              { label: "Play two truths and a lie", next: "ending_lobby_spark" },
+              { label: "Ask about their boldest risk", next: "ending_elevator_glow" }
+            ]
+          },
+          elevator_hall: {
+            text: "A few minutes later, they step toward the corridor doors. 'Still hiding over there?'",
+            choices: [
+              { label: "Meet them halfway", next: "ending_elevator_glow" },
+              { label: "Turn it into a late-night check-in", next: "ending_lobby_spark" }
+            ]
+          },
+          ending_lobby_spark: {
+            text: "By the time the lights return, you've traded stories that feel years ahead of a first conversation. — [Ending: Electric Pause]",
+            choices: []
+          },
+          ending_elevator_glow: {
+            text: "A quiet nod says everything a crowded room couldn't. — [Ending: After Hours]",
+            choices: []
+          }
+        }
+      },
+      {
+        id: "morning-after-storm",
+        title: "Morning After the Storm",
+        vibe: "Warm resolution • 4 min",
+        startScene: "intro",
+        scenes: {
+          intro: {
+            text: "Sunlight finally breaks across wet rooftops. Your phone chimes with a sunrise picture and one line: 'No rush today—just wanted to make sure you woke up smiling.'",
+            choices: [
+              { label: "Send a sleepy voice note back", next: "sunlit_reply" },
+              { label: "Plan a slow breakfast catch-up", next: "breakfast_plan" }
+            ]
+          },
+          sunlit_reply: {
+            text: "They reply in seconds: 'Hearing your voice makes the whole week feel lighter.'",
+            choices: [
+              { label: "Share one goal for the day", next: "ending_anchored" },
+              { label: "Ask for a dare to start the morning", next: "ending_playful_day" }
+            ]
+          },
+          breakfast_plan: {
+            text: "A table by the window gets penciled in—somewhere quiet with good coffee and zero hurry.",
+            choices: [
+              { label: "Confirm the time and dress warm", next: "ending_anchored" },
+              { label: "Add a surprise dessert rule", next: "ending_playful_day" }
+            ]
+          },
+          ending_anchored: {
+            text: "Calm, grounded, and genuinely cared for—the best kind of morning after a long week. — [Ending: Steady Ground]",
+            choices: []
+          },
+          ending_playful_day: {
+            text: "The storm cleared overnight, leaving room for laughter all day long. — [Ending: Bright Reset]",
+            choices: []
+          }
+        }
+      }
+    ];
+
+    const storyCardsBox = document.getElementById("storyCards");
+    const storyReader = document.getElementById("storyReader");
+    const readerTitle = document.getElementById("readerTitle");
+    const readerMeta = document.getElementById("readerMeta");
+    const readerText = document.getElementById("readerText");
+    const readerChoices = document.getElementById("readerChoices");
+    const toggleReadBtn = document.getElementById("toggleReadBtn");
+    const openDailyStoryBtn = /** @type {HTMLButtonElement | null} */ (document.getElementById("openDailyStoryBtn"));
+    const storyLockNotice = document.getElementById("storyLockNotice");
+    const dailyStoryTitle = document.getElementById("dailyStoryTitle");
+    const dailyStoryMeta = document.getElementById("dailyStoryMeta");
+
+    /** @type {(typeof storiesData)[number] | null} */
+    let activeStory = null;
+    const dailyStory = storiesData[getTanzaniaDayIndex() % storiesData.length];
+
+    function getReadStories() {
+      return /** @type {string[]} */ (JSON.parse(localStorage.getItem(STORAGE_READ_STORIES) || "[]"));
+    }
+
+    function updateReadButton() {
+      if (!activeStory || !toggleReadBtn) return;
+      const done = getReadStories().includes(activeStory.id);
+      toggleReadBtn.textContent = done ? "Read ✓ (Undo)" : "Mark as Read";
+    }
+
+    /** @param {(typeof storiesData)[number]} story @param {string} sceneKey */
+    function renderScene(story, sceneKey) {
+      const scene = /** @type {Record<string, { text: string; choices: { label: string; next: string }[] }>} */ (story.scenes)[sceneKey];
+      if (!scene || !storyReader || !readerTitle || !readerMeta || !readerText || !readerChoices) return;
+
+      storyReader.className = "card daily-card";
+      readerTitle.textContent = story.title;
+      readerMeta.textContent = story.vibe;
+      readerText.textContent = scene.text;
+      readerChoices.innerHTML = "";
+
+      if (scene.choices.length === 0) {
+        recordEndingDiscovered(story.id, scene.text);
+      }
+
+      scene.choices.forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "secondary";
+        btn.textContent = choice.label;
+        btn.addEventListener("click", () => renderScene(story, choice.next));
+        readerChoices.appendChild(btn);
+      });
+    }
+
+    /** @param {(typeof storiesData)[number]} story */
+    function openStory(story) {
+      if (!isStoryNightUnlocked()) {
+        syncStoryNightLockUI();
+        return;
+      }
+      activeStory = story;
+      renderScene(story, story.startScene);
+      updateReadButton();
+      storyReader?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderStoryCards() {
+      if (!storyCardsBox) return;
+      const readIds = getReadStories();
+      const unlocked = isStoryNightUnlocked();
+
+      storyCardsBox.innerHTML = "";
+      storiesData.forEach((story) => {
+        const wrap = document.createElement("div");
+        wrap.className = "feedback-item";
+        const isDaily = story.id === dailyStory.id;
+        const isRead = readIds.includes(story.id);
+
+        wrap.innerHTML = `
+          <div class="story-item-top">
+            <strong>${isDaily ? (unlocked ? story.title : "Tonight's Mystery Story") : "Locked Story"}</strong>
+            <span class="muted">${isDaily ? (isRead ? "Read ✓" : "Today's Slot") : "Locked 🔒"}</span>
+          </div>
+          <div class="muted">${isDaily ? `${story.vibe} • ${unlocked ? "Unlocked (23:00+ EAT)" : "Opens at 23:00 EAT"}` : "Locked until its assigned night at 23:00 EAT"}</div>
+        `;
+
+        if (isDaily) {
+          const openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.disabled = !unlocked;
+          openBtn.className = unlocked ? "" : "secondary";
+          openBtn.textContent = unlocked ? "Read Interactive Story" : "Locked Until 23:00 EAT";
+          openBtn.addEventListener("click", () => openStory(story));
+          wrap.appendChild(openBtn);
+        }
+
+        storyCardsBox.appendChild(wrap);
+      });
+    }
+
+    function syncStoryNightLockUI() {
+      const unlocked = isStoryNightUnlocked();
+      if (dailyStoryTitle) {
+        dailyStoryTitle.textContent = unlocked ? dailyStory.title : "Tonight's Mystery Story 🔒";
+      }
+      if (dailyStoryMeta) {
+        dailyStoryMeta.textContent = `${dailyStory.vibe} • Date: ${getTanzaniaDateParts()}`;
+      }
+      if (openDailyStoryBtn) {
+        openDailyStoryBtn.disabled = !unlocked;
+        openDailyStoryBtn.className = unlocked ? "" : "secondary";
+        openDailyStoryBtn.textContent = unlocked ? "Read Today's Story" : "Locked Until 23:00 EAT";
+      }
+      if (storyLockNotice) {
+        storyLockNotice.className = unlocked ? "status-ok" : "status-warn";
+        storyLockNotice.textContent = formatUnlockCountdown();
+      }
+      if (!unlocked && storyReader) {
+        storyReader.className = "card daily-card holiday-hidden";
+      }
+      renderStoryCards();
+    }
+
+    openDailyStoryBtn?.addEventListener("click", () => openStory(dailyStory));
+    document.getElementById("closeReaderBtn")?.addEventListener("click", () => {
+      if (storyReader) storyReader.className = "card daily-card holiday-hidden";
+    });
+    document.getElementById("restartStoryBtn")?.addEventListener("click", () => {
+      if (activeStory) openStory(activeStory);
+    });
+    toggleReadBtn?.addEventListener("click", () => {
+      if (!activeStory) return;
+      const list = getReadStories();
+      const idx = list.indexOf(activeStory.id);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.push(activeStory.id);
+      localStorage.setItem(STORAGE_READ_STORIES, JSON.stringify(list));
+      updateReadButton();
+      renderStoryCards();
+      renderProgression();
+    });
+
+    const quizData = [
+      { q: "Which vibe fits a perfect night?", opts: ["Rain & music", "Loud crowd", "Early sleep"], ans: 0 },
+      { q: "Best late-night drink?", opts: ["Hot tea/coffee", "Warm milk", "Cold juice"], ans: 0 },
+      { q: "Ideal weekend plan?", opts: ["Cozy movie marathon", "Surprise road trip", "Pure sleep"], ans: 1 },
+      { q: "Which superpower sounds best?", opts: ["Teleportation", "Reading minds", "Time travel"], ans: 0 },
+      { q: "Best time to have deep talks?", opts: ["Morning coffee", "Afternoon walk", "Midnight"], ans: 2 },
+      { q: "Pick a comfort snack:", opts: ["Popcorn", "Chocolate", "Fries"], ans: 1 },
+      { q: "Dream vacation setting?", opts: ["Beach at sunset", "Mountain cabin", "City lights"], ans: 0 },
+      { q: "How do you recharge best?", opts: ["Alone time & music", "Talking with one close person", "Going out"], ans: 1 },
+      { q: "Favorite season?", opts: ["Rainy/cool", "Sunny/warm", "Cold winter"], ans: 0 },
+      { q: "Instant mood booster?", opts: ["Good playlist", "Funny meme", "Sweet message"], ans: 2 },
+      { q: "Texting style?", opts: ["Fast replies", "Voice notes", "Late-night essays"], ans: 1 },
+      { q: "If life were a movie, what genre fits best?", opts: ["Rom-com", "Mystery", "Slice of life"], ans: 0 }
+    ];
+    let quizIndex = 0;
+    function loadQuiz() {
+      const item = quizData[quizIndex];
+      const qEl = document.getElementById("quizQuestion");
+      const counter = document.getElementById("quizCounter");
+      const res = document.getElementById("quizResult");
+      const box = document.getElementById("quizOptions");
+      if (!qEl || !res || !box) return;
+      if (counter) counter.textContent = `Quiz ${quizIndex + 1} of ${quizData.length}`;
+      qEl.textContent = item.q;
+      res.textContent = "";
+      box.innerHTML = "";
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = opt;
+        b.className = "secondary";
+        b.onclick = () => {
+          const matched = i === item.ans;
+          const p = getProgress();
+          p.quizzesAnswered += 1;
+          if (matched) p.quizMatches += 1;
+          saveProgress(p);
+          renderProgression();
+          res.className = matched ? "status-ok" : "status-warn";
+          res.textContent = matched ? "Great taste! We match on that one ✨" : "Love that answer too 😄";
+        };
+        box.appendChild(b);
+      });
+    }
+    document.getElementById("nextQuizBtn")?.addEventListener("click", () => {
+      quizIndex = (quizIndex + 1) % quizData.length;
+      loadQuiz();
+    });
+    document.getElementById("randomQuizBtn")?.addEventListener("click", () => {
+      quizIndex = Math.floor(Math.random() * quizData.length);
+      loadQuiz();
+    });
+    loadQuiz();
+
+    const riddles = [
+      { q: "What has keys that open no locks?", a: "A piano (or a keyboard)." },
+      { q: "The more you take, the more you leave behind. What am I?", a: "Footsteps." },
+      { q: "What has to be broken before you can use it?", a: "An egg." },
+      { q: "I speak without a mouth and hear without ears. What am I?", a: "An echo." },
+      { q: "What gets wetter the more it dries?", a: "A towel." },
+      { q: "What can travel around the world while staying in one corner?", a: "A stamp." },
+      { q: "What has hands, but can't clap?", a: "A clock." },
+      { q: "What belongs to you, but other people use it more than you do?", a: "Your name." },
+      { q: "What goes up but never comes down?", a: "Your age." },
+      { q: "What has one eye, but can't see?", a: "A needle." }
+    ];
+    let riddleIndex = 0;
+    function loadRiddle() {
+      const counter = document.getElementById("riddleCounter");
+      const t = document.getElementById("riddleText");
+      const a = document.getElementById("riddleAnswer");
+      if (counter) counter.textContent = `Riddle ${riddleIndex + 1} of ${riddles.length}`;
+      if (t) t.textContent = riddles[riddleIndex].q;
+      if (a) a.textContent = "";
+    }
+    document.getElementById("revealAnswerBtn")?.addEventListener("click", () => {
+      const a = document.getElementById("riddleAnswer");
+      if (a) a.textContent = riddles[riddleIndex].a;
+      const p = getProgress();
+      p.riddlesRevealed += 1;
+      saveProgress(p);
+      renderProgression();
+    });
+    document.getElementById("nextRiddleBtn")?.addEventListener("click", () => {
+      riddleIndex = (riddleIndex + 1) % riddles.length;
+      loadRiddle();
+    });
+    loadRiddle();
+
+    function getFeedback() {
+      return JSON.parse(localStorage.getItem(STORAGE_FEEDBACK) || "[]");
+    }
+    function saveFeedback(items) {
+      localStorage.setItem(STORAGE_FEEDBACK, JSON.stringify(items));
+    }
+
+    function renderFeedbackLists() {
+      const items = getFeedback();
+      const userBox = document.getElementById("userFeedbackList");
+      const adminBox = document.getElementById("adminFeedbackList");
+      if (!userBox || !adminBox) return;
+
+      if (!items.length) {
+        userBox.innerHTML = "<p class='muted'>No feedback sent yet.</p>";
+        adminBox.innerHTML = "<p class='muted'>No feedback received yet.</p>";
+        return;
+      }
+
+      userBox.innerHTML = items.map((item) => `
+        <div class="feedback-item">
+          <div>${escapeHtml(item.text)}</div>
+          <small class="muted">${escapeHtml(item.time)}</small>
+          ${item.reply ? `<div class="reply-box"><strong>Reply:</strong> ${escapeHtml(item.reply)}</div>` : "<small class='muted'>Waiting for reply...</small>"}
+        </div>
+      `).join("");
+
+      adminBox.innerHTML = items.map((item, idx) => `
+        <div class="feedback-item">
+          <div>${escapeHtml(item.text)}</div>
+          <small class="muted">${escapeHtml(item.time)}</small>
+          ${item.reply ? `<div class="reply-box"><strong>Your Reply:</strong> ${escapeHtml(item.reply)}</div>` : ""}
+          <div>
+            <input type="text" id="replyInput_${idx}" placeholder="Write a reply..." value="${escapeHtml(item.reply || "")}">
+            <button type="button" data-reply-idx="${idx}">Save Reply</button>
+          </div>
+        </div>
+      `).join("");
+
+      adminBox.querySelectorAll("button[data-reply-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(/** @type {HTMLElement} */ (btn).dataset.replyIdx);
+          const input = /** @type {HTMLInputElement | null} */ (document.getElementById(`replyInput_${idx}`));
+          const current = getFeedback();
+          if (!input || !current[idx]) return;
+          current[idx].reply = input.value.trim();
+          saveFeedback(current);
+          renderFeedbackLists();
+        });
+      });
+    }
+
+    const feedbackInput = /** @type {HTMLTextAreaElement | null} */ (document.getElementById("feedbackInput"));
+    const feedbackStatus = document.getElementById("feedbackStatus");
+
+    document.getElementById("feedbackSubmitBtn")?.addEventListener("click", () => {
+      if (!feedbackInput || !feedbackStatus) return;
+      const text = feedbackInput.value.trim();
+      if (!text) {
+        feedbackStatus.className = "status-err";
+        feedbackStatus.textContent = "Please write something first.";
+        return;
+      }
+      const items = getFeedback();
+      items.unshift({ text, time: new Date().toLocaleString(), reply: "" });
+      saveFeedback(items);
+      feedbackInput.value = "";
+      feedbackStatus.className = "status-ok";
+      feedbackStatus.textContent = "Saved to inbox!";
+      renderFeedbackLists();
+    });
+
+    document.getElementById("emailFeedbackBtn")?.addEventListener("click", () => {
+      const text = feedbackInput ? feedbackInput.value.trim() : "";
+      const subject = encodeURIComponent("🥰Cute nipher Site Feedback");
+      const body = encodeURIComponent(text || "Hi, here is my feedback:");
+      window.location.href = `mailto:${YOUR_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    if (currentRole) spinLoginCapsule(false);
+    updateRoleUI();
+    showPage(currentRole === "admin" ? "admin" : currentRole === "user" ? "home" : "login");
+    setInterval(() => {
+      updateRoleUI();
+    }, 30000);
+  </script>
+</body>
+</html>
